@@ -1,6 +1,8 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+from django.shortcuts import render 
+from .models import Tour
 # Create your views here.
 
 def index(request):
-    return HttpResponse("Welcome to the Asian Tour Agency!")
+    tour = Tour.objects.all()
+    context = {'tours': tour}
+    return render(request, 'tour/index.html', context)
